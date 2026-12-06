@@ -67,21 +67,21 @@ mantendo vídeo, legendas e zooms sincronizados.
    ```
    C:\Users\<seu-usuário>\AppData\Roaming\Adobe\CEP\extensions\NappySilencio
    ```
-   (crie as pastas que faltarem). A estrutura deve ficar assim:
+   (crie as pastas que faltarem). A estrutura deve ficar assim — esta é exatamente a raiz
+   do repositório, é só copiar a pasta inteira:
    ```
    NappySilencio\
      CSXS\manifest.xml
-     src\index.html
-     src\js\panel.js
-     src\js\core.js
-     src\js\CSInterface.js
-     src\jsx\host.jsx
-     src\css\panel.css
+     .debug
+     index.html
+     css\panel.css
+     js\panel.js
+     js\core.js
+     js\CSInterface.js
+     jsx\host.jsx
    ```
-3. Sempre instale copiando para `extensions/NappySilencio` — o painel lê o
-   `src/` diretamente.
-4. Reinicie o Premiere Pro.
-5. Abra **Janela › Extensões › NappySilencio**.
+3. Reinicie o Premiere Pro.
+4. Abra **Janela › Extensões › NappySilencio**.
 
 ### macOS
 
@@ -112,6 +112,8 @@ defaults write com.adobe.CSXS.12 PlayerDebugMode 1
 
 Não há etapa de build: o painel é HTML/CSS/JS puro e o host é ExtendScript.
 Basta copiar o repositório inteiro para a pasta de extensões mostrada acima e reiniciar o Premiere.
+Os arquivos da raiz (`index.html`, `css/`, `js/`, `jsx/`) são os que o Premiere carrega; a pasta
+`src/` guarda os mesmos arquivos como fonte de desenvolvimento.
 
 ## Como usar
 
@@ -228,12 +230,14 @@ se um trecho removido fizer falta, arraste-o de volta de lá.
 
 ```
 CSXS/manifest.xml       manifesto da extensão CEP (id com.nappy.silencio)
-src/index.html           markup do painel (pt-BR)
-src/css/panel.css        design system do painel (tema escuro)
-src/js/core.js           núcleo puro: classificação, merges de intervalos, timecode
-src/js/panel.js          controlador: UI, FFmpeg, progresso, backup
-src/js/CSInterface.js    biblioteca Adobe CEP
-src/jsx/host.jsx         host ExtendScript: DOM do Premiere, QE, backup, aplicação
+.debug                   porta do depurador remoto (8093)
+index.html               markup do painel (pt-BR)
+css/panel.css            design system do painel (tema escuro)
+js/core.js               núcleo puro: classificação, merges de intervalos, timecode
+js/panel.js              controlador: UI, FFmpeg, progresso, backup
+js/CSInterface.js        biblioteca Adobe CEP
+jsx/host.jsx             host ExtendScript: DOM do Premiere, QE, backup, aplicação
+src/                     mesmos arquivos, mantidos como fonte de desenvolvimento
 docs/                    capturas de tela usadas neste README
 ```
 
