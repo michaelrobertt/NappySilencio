@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NappySilencio</title>
+<link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a3 3 0 1 1 4.2 2.8c1 .4 1.8 1.3 1.8 2.6"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-1.6 2v.1a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.2-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.6-2v-.1a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.2 1.6 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.6 2v.1a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.2-1.6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-7"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l6 6L20 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 0 0 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h9a5 5 0 0 1 0 10H9"/><path d="M8 5L4 9l4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3l9-16z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 2 12 2-9 2 6 2-3 2 3 2-6 2 3"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M12 9v.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">N</div>
+    <div class="brandText">
+      <div class="brandName">Nappy<span>Silencio</span></div>
+      <div class="brandTag">corte de silêncios no Premiere</div>
+    </div>
+  </div>
+  <div class="topActions">
+    <button id="helpBtn" class="iconBtn" type="button" aria-label="Como usar" title="Como usar"><svg class="ico" aria-hidden="true"><use href="#i-help"></use></svg></button>
+    <button id="settingsBtn" class="iconBtn" type="button" aria-label="Configurações" title="Configurações"><svg class="ico" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+  </div>
+</header>
+
+<div id="nodeWarning" class="banner error hidden" role="alert">
+  Node.js não está ativo neste painel. Reinstale a extensão ou reabra o Premiere.
+</div>
+
+<main>
+  <section class="card seqCard" aria-label="Sequência ativa">
+    <div class="seqRow">
+      <span id="seqDot" class="dot off" aria-hidden="true"></span>
+      <div class="seqText">
+        <div id="seqName" class="seqName">Nenhuma sequência ativa</div>
+        <div id="seqMeta" class="seqMeta">Abra uma sequência na timeline</div>
+      </div>
+      <button id="refreshBtn" class="iconBtn" type="button" aria-label="Atualizar sequência" title="Atualizar sequência"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="audioTitle">
+    <div class="cardTitle" id="audioTitle">Faixa de áudio</div>
+    <div class="field">
+      <label class="fieldLabel" for="audioTrack">Faixa analisada</label>
+      <div class="selectWrap">
+        <select id="audioTrack" disabled>
+          <option>Nenhuma faixa</option>
+        </select>
+      </div>
+    </div>
+    <p id="trackHint" class="hint">O silêncio é medido nesta faixa. Os cortes mantêm o vídeo, as legendas e os zooms sincronizados.</p>
+  </section>
+
+  <section class="card" aria-labelledby="modeTitle">
+    <div class="cardTitle" id="modeTitle">Modo</div>
+    <div class="modeList" role="radiogroup" aria-labelledby="modeTitle">
+      <label class="mode" data-mode="general">
+        <input type="radio" name="mode" value="general" checked>
+        <span class="modeBody">
+          <span class="modeName"><svg class="ico" aria-hidden="true"><use href="#i-wave"></use></svg>Narração</span>
+          <span class="modeHint">Voz, podcast, aula, vlog. Corta as pausas entre as frases.</span>
+        </span>
+      </label>
+      <label class="mode" data-mode="league">
+        <input type="radio" name="mode" value="league">
+        <span class="modeBody">
+          <span class="modeName"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg>Modo League of Legends</span>
+          <span class="modeHint">Protege o som do jogo: tiro, skill, anúncio e a voz do time nunca são cortados. Só sai o silêncio real do microfone.</span>
+        </span>
+      </label>
+    </div>
+    <label class="toggle" for="safeMode">
+      <input id="safeMode" type="checkbox" checked>
+      <span class="switch" aria-hidden="true"></span>
+      <span class="toggleText">Modo seguro<small>Copia o áudio original para uma faixa extra abaixo antes de cortar. Se um corte remover algo que você queria, é só arrastar o trecho de volta.</small></span>
+    </label>
+  </section>
+
+  <section class="card" aria-labelledby="detectTitle">
+    <div class="cardTitle" id="detectTitle">Detecção</div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="threshold">Limiar de silêncio</label>
+        <span class="valueBox"><input id="thresholdNum" type="number" min="-60" max="-10" step="1" value="-40" aria-label="Limiar de silêncio em dB"><i>dB</i></span>
+      </div>
+      <input id="threshold" type="range" min="-60" max="-10" step="1" value="-40" aria-label="Limiar de silêncio">
+      <div class="scaleRow"><span>-60 dB</span><span>-10 dB</span></div>
+    </div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="minSilence">Silêncio mínimo</label>
+        <span class="valueBox"><input id="minSilenceNum" type="number" min="0.2" max="3" step="0.05" value="0.6" aria-label="Duração mínima do silêncio em segundos"><i>s</i></span>
+      </div>
+      <input id="minSilence" type="range" min="0.2" max="3" step="0.05" value="0.6" aria-label="Duração mínima do silêncio">
+      <div class="scaleRow"><span>0,2 s</span><span>3 s</span></div>
+    </div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="padding">Margem ao redor da fala</label>
+        <span class="valueBox"><input id="paddingNum" type="number" min="0" max="600" step="10" value="150" aria-label="Margem em milissegundos"><i>ms</i></span>
+      </div>
+      <input id="padding" type="range" min="0" max="600" step="10" value="150" aria-label="Margem ao redor da fala">
+      <div class="hint">Silêncio preservado antes e depois de cada som: é o que impede o corte seco no meio da palavra.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="rhythmTitle">
+    <div class="cardTitle" id="rhythmTitle">Ritmo</div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="sens">Sensibilidade</label>
+        <span class="valueBox"><input id="sensNum" type="number" min="1" max="10" step="1" value="5" aria-label="Sensibilidade de 1 a 10"><i>/10</i></span>
+      </div>
+      <input id="sens" type="range" min="1" max="10" step="1" value="5" aria-label="Sensibilidade">
+      <div class="hint" id="sensHint">Limiar efetivo: -40 dB</div>
+    </div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="mergeWithin">Espaçamento entre cortes</label>
+        <span class="valueBox"><input id="mergeNum" type="number" min="0" max="1200" step="10" value="200" aria-label="Espaçamento entre cortes em milissegundos"><i>ms</i></span>
+      </div>
+      <input id="mergeWithin" type="range" min="0" max="1200" step="10" value="200" aria-label="Espaçamento entre cortes">
+      <div class="hint">Cortes mais próximos que isso viram um corte só.</div>
+    </div>
+
+    <div class="param">
+      <div class="paramHead">
+        <label for="minKeep">Fragmento mínimo de fala</label>
+        <span class="valueBox"><input id="minKeepNum" type="number" min="0" max="1200" step="10" value="300" aria-label="Fragmento mínimo de fala em milissegundos"><i>ms</i></span>
+      </div>
+      <input id="minKeep" type="range" min="0" max="1200" step="10" value="300" aria-label="Fragmento mínimo de fala">
+      <div class="hint">Trechos de fala menores que isso são absorvidos pelo corte.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="safeTitle">
+    <div class="cardTitle" id="safeTitle">Segurança</div>
+    <label class="toggle" for="includeGaps">
+      <input id="includeGaps" type="checkbox" checked>
+      <span class="switch" aria-hidden="true"></span>
+      <span class="toggleText">Cortar lacunas vazias da faixa<small>Gaps sem clipe também contam como silêncio.</small></span>
+    </label>
+    <label class="toggle" for="backupOn">
+      <input id="backupOn" type="checkbox" checked>
+      <span class="switch" aria-hidden="true"></span>
+      <span class="toggleText">Backup automático da sequência<small>Cria uma cópia da sequência antes de cortar.</small></span>
+    </label>
+  </section>
+
+  <div class="actionRow">
+    <button id="analyzeBtn" class="primary" type="button" disabled>
+      <svg class="ico" aria-hidden="true"><use href="#i-play"></use></svg>
+      <span>Analisar silêncios</span>
+    </button>
+    <button id="cancelBtn" class="ghost hidden" type="button">Cancelar</button>
+  </div>
+
+  <div id="progressWrap" class="progress hidden" role="status" aria-live="polite">
+    <div class="bar"><i id="progressBar"></i></div>
+    <div id="progressText" class="progressText">Preparando…</div>
+  </div>
+
+  <section id="results" class="card results hidden" aria-labelledby="resultsTitle">
+    <div class="cardTitle" id="resultsTitle">Pré-visualização</div>
+    <div class="stats">
+      <div class="stat"><b id="statCuts">0</b><span>cortes</span></div>
+      <div class="stat"><b id="statRemoved">0 s</b><span>removidos</span></div>
+      <div class="stat"><b id="statPercent">0%</b><span>da sequência</span></div>
+    </div>
+    <canvas id="viz" width="640" height="56" role="img" aria-label="Linha da sequência: em rosa os trechos que serão removidos"></canvas>
+    <div id="vizLegend" class="vizLegend"><i class="keep"></i> mantido <i class="cut"></i> cortado</div>
+    <ul id="rangeList" class="rangeList" aria-label="Trechos que serão removidos"></ul>
+    <div id="flagList" class="flagList"></div>
+    <div class="resultsActions">
+      <button id="markBtn" class="secondary" type="button"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Marcar prévia</button>
+      <button id="applyBtn" class="primary danger" type="button"><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>Aplicar corte</button>
+    </div>
+    <div id="undoRow" class="undoRow hidden">
+      <div id="undoText" class="hint"></div>
+      <button id="undoBtn" class="secondary small" type="button"><svg class="ico" aria-hidden="true"><use href="#i-undo"></use></svg>Restaurar sequência original</button>
+    </div>
+    <div id="resultNote" class="hint"></div>
+  </section>
+
+  <section class="logCard" aria-label="Log">
+    <div class="logHead"><span>Log</span><button id="clearLog" class="linkBtn" type="button">limpar</button></div>
+    <div id="logBox" class="log" role="log" aria-live="polite"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modalCard">
+    <h2 id="modalTitle">Aplicar cortes</h2>
+    <p id="modalSummary"></p>
+    <div id="modalBackupNote" class="hint"></div>
+    <div class="modalActions">
+      <button id="modalCancel" class="secondary" type="button">Cancelar</button>
+      <button id="modalConfirm" class="primary danger" type="button">Cortar agora</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modalCard wide">
+    <h2 id="settingsTitle">Configurações</h2>
+    <label class="fieldLabel" for="ffmpegPath">Caminho do ffmpeg</label>
+    <div class="inlineRow">
+      <input id="ffmpegPath" type="text" placeholder="C:\ffmpeg\bin\ffmpeg.exe">
+      <button id="detectBtn" class="secondary small" type="button">Detectar</button>
+    </div>
+    <div id="ffmpegStatus" class="hint"></div>
+
+    <div class="divider"></div>
+    <div class="miniTitle">Backups desta sequência</div>
+    <div id="backupList" class="backupList"><div class="hint">Nenhum backup ainda.</div></div>
+
+    <div class="modalActions">
+      <button id="closeSettings" class="secondary" type="button">Fechar</button>
+      <button id="saveSettings" class="primary" type="button">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modalCard wide">
+    <h2 id="helpTitle">Como usar</h2>
+    <ol class="helpList">
+      <li>Abra a sequência na timeline e escolha a <b>faixa de áudio</b> que tem a voz.</li>
+      <li>Escolha o <b>modo</b>: narração para falas, League of Legends para gameplay, onde o som do jogo nunca é cortado.</li>
+      <li>Clique em <b>Analisar silêncios</b>. O painel mostra o que foi reconhecido trecho por trecho: só o que está marcado como silêncio é removido.</li>
+      <li><b>Aplicar corte</b> cria o backup, copia o áudio original para a faixa extra (modo seguro) e remove os silêncios com ripple.</li>
+      <li>Se algum trecho faltar, arraste-o de volta da faixa extra ou use <b>Restaurar sequência original</b>.</li>
+    </ol>
+    <p class="hint">Cada corte é uma ação de undo: Ctrl+Z desfaz um por vez. O backup fica em uma pasta ao lado do projeto e como sequência duplicada no painel do projeto.</p>
+    <div class="modalActions">
+      <button id="closeHelp" class="primary" type="button">Entendi</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/CSInterface.js"></script>
+<script src="js/core.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
