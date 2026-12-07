@@ -19,7 +19,7 @@ jobs:
           cp -r CSXS js jsx css index.html .debug LICENSE THIRD_PARTY_NOTICES.md README.md dist/NappySilencio/
           cd dist && zip -r "../NappySilencio-${GITHUB_REF_NAME}.zip" NappySilencio
       - name: Publica a release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: NappySilencio-*.zip
           body_path: .github/RELEASE_NOTES.md
