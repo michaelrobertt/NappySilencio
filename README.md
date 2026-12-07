@@ -1,5 +1,11 @@
 # NappySilencio
 
+[![Release](https://img.shields.io/github/v/release/michaelrobertt/NappySilencio?style=flat-square&label=release&color=e11d64)](https://github.com/michaelrobertt/NappySilencio/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/michaelrobertt/NappySilencio/total?style=flat-square&color=e11d64)](https://github.com/michaelrobertt/NappySilencio/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/michaelrobertt/NappySilencio/ci.yml?style=flat-square&label=CI)](https://github.com/michaelrobertt/NappySilencio/actions)
+[![License](https://img.shields.io/github/license/michaelrobertt/NappySilencio?style=flat-square&label=licen%C3%A7a)](LICENSE)
+[![Premiere](https://img.shields.io/badge/Premiere%20Pro-22.0%2B-9999ff?style=flat-square&logo=adobepremierepro&logoColor=white)](#instalação)
+
 Painel para o **Adobe Premiere Pro** que encontra e remove silêncios da sequência ativa.
 Abre em **Janela › Extensões › NappySilencio**, analisa a forma de onda de uma faixa de áudio
 escolhida por você, mostra exatamente o que será cortado e aplica o corte com *ripple delete*
@@ -13,6 +19,7 @@ mantendo vídeo, legendas e zooms sincronizados.
 ## Sumário
 
 - [Recursos](#recursos)
+- [Download](#download)
 - [Instalação](#instalação)
 - [Como usar](#como-usar)
 - [Modos](#modos)
@@ -21,6 +28,8 @@ mantendo vídeo, legendas e zooms sincronizados.
 - [Como o corte funciona](#como-o-corte-funciona)
 - [Desempenho](#desempenho)
 - [Solução de problemas](#solução-de-problemas)
+- [Contribuir](#contribuir)
+- [Histórico de versões](#histórico-de-versões)
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Créditos e licenças](#créditos-e-licenças)
 
@@ -114,6 +123,12 @@ Não há etapa de build: o painel é HTML/CSS/JS puro e o host é ExtendScript.
 Basta copiar o repositório inteiro para a pasta de extensões mostrada acima e reiniciar o Premiere.
 Os arquivos da raiz (`index.html`, `css/`, `js/`, `jsx/`) são os que o Premiere carrega; a pasta
 `src/` guarda os mesmos arquivos como fonte de desenvolvimento.
+
+## Download
+
+[**Baixe a última versão (NappySilencio-*.zip)**](https://github.com/michaelrobertt/NappySilencio/releases/latest) e
+siga a instalação abaixo. O `.zip` já vem com o que o Premiere precisa carregar: `CSXS`, `js`, `jsx`, `css`,
+`index.html` e os avisos de licença.
 
 ## Como usar
 
@@ -223,6 +238,7 @@ se um trecho removido fizer falta, arraste-o de volta de lá.
 | "Nenhuma sequência ativa" | Abra uma sequência na timeline. O painel só edita a sequência ativa. |
 | "Faixas bloqueadas impedem um corte sincronizado" | Desbloqueie as faixas (cadeado ao lado do nome) e analise de novo. |
 | "Não encontrei o FFmpeg" | O Premiere não expôs o FFmpeg. Em Configurações, informe o caminho do `ffmpeg.exe`. |
+| "O host do Premiere não respondeu" | Corrigido na 1.0.1. Se acontecer: reabra o painel por **Janela › Extensões › NappySilencio**; a versão antiga não conseguia recarregar o host sozinha. |
 | Nenhum corte encontrado | A faixa escolhida pode não ter mídia (confira o número de clipes na lista) ou o áudio está acima do limiar. Suba a sensibilidade e analise de novo. |
 | Corte removeu algo que você queria | Use *Restaurar sequência original* ou arraste o trecho de volta da faixa extra. Aumente a margem e o silêncio mínimo para a próxima vez. |
 
@@ -237,9 +253,24 @@ js/core.js               núcleo puro: classificação, merges de intervalos, ti
 js/panel.js              controlador: UI, FFmpeg, progresso, backup
 js/CSInterface.js        biblioteca Adobe CEP
 jsx/host.jsx             host ExtendScript: DOM do Premiere, QE, backup, aplicação
+scripts/test-core.js     testes do núcleo (node scripts/test-core.js)
+.github/                 CI, release automática e políticas do repositório
+CHANGELOG.md             histórico de versões
 src/                     mesmos arquivos, mantidos como fonte de desenvolvimento
 docs/                    capturas de tela usadas neste README
 ```
+
+## Contribuir
+
+- Achou um bug ou quer uma opção nova? Abra uma [issue](https://github.com/michaelrobertt/NappySilencio/issues).
+- Quer mandar código? Leia o [CONTRIBUTING.md](CONTRIBUTING.md); não tem build, é só copiar a pasta.
+- Testes: `node scripts/test-core.js` (13 casos do núcleo) e `node --check js/panel.js`.
+- Segurança: veja o [SECURITY.md](SECURITY.md). O painel não acessa a internet.
+
+## Histórico de versões
+
+Todas as versões ficam em [Releases](https://github.com/michaelrobertt/NappySilencio/releases) e o
+detalhamento em [CHANGELOG.md](CHANGELOG.md). Última versão: **1.0.1** (correção do host).
 
 ## Créditos e licenças
 

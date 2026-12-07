@@ -81,9 +81,8 @@
       setTimeout(finish, 6000);
       cs.evalScript('typeof $._nappy !== "undefined" ? "ok" : "missing"', function (res) {
         if (res === 'ok') { finish(); return; }
-        var ext = cs.getSystemPath(SystemPath.EXTENSION) || '';
-        var host = ext.replace(/\\/g, "/") + "/jsx/host.jsx";
-        cs.evalScript('$.evalFile(' + JSON.stringify(host) + '); typeof $._nappy !== "undefined" ? "ok" : "missing"', function (out) {
+        var host = hostScriptPath();
+        cs.evalScript('$.evalFile(' + scriptStringLiteral(host) + '); typeof $._nappy !== "undefined" ? "ok" : "missing"', function (out) {
           if (out !== 'ok') { log('Não consegui carregar o host do Premiere.', 'err'); }
           finish();
         });
@@ -941,11 +940,25 @@
   // script itself. It is idempotent: re-evaluating it only resets state.
   function loadHost() {
     try {
-      var hostPath = cs.getSystemPath(SystemPath.EXTENSION).replace(/\\/g, "/") + "/jsx/host.jsx";
-      cs.evalScript("$.evalFile(" + JSON.stringify(hostPath) + ")");
+      var hostPath = hostScriptPath();
+      cs.evalScript("$.evalFile(" + scriptStringLiteral(hostPath) + ")");
     } catch (e) {
       log("Não consegui carregar o host do Premiere: " + e.message, "err");
     }
+  }
+
+  // ExtendScript's File/evalFile only resolves native (backslash) paths, so the
+  // forward slashes returned by CEP must be converted back before use.
+  // Builds a JS string literal for evalScript. JSON.stringify is avoided on
+  // purpose: some Premiere builds hand back a broken string for backslashes.
+  function scriptStringLiteral(value) {
+    return '"' + String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  }
+
+  function hostScriptPath() {
+    var ext = cs.getSystemPath(SystemPath.EXTENSION) || '';
+    if (!ext) { throw new Error('caminho da extensão indisponível'); }
+    return ext.replace(/\//g, '\\') + '\\jsx\\host.jsx';
   }
 
   loadHost();

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Sintaxe dos scripts do painel
+        run: |
+          node --check js/panel.js
+          node --check js/core.js
+      - name: Testes do núcleo
+        run: node scripts/test-core.js
+      - name: Raiz e src/ precisam estar sincronizados
+        run: |
+          for f in index.html css/panel.css js/core.js js/panel.js js/CSInterface.js jsx/host.jsx; do
+            if [ -f "src/$f" ]; then
+              diff -q "$f" "src/$f" || { echo "$f difere de src/$f"; exit 1; }
+            fi
+          done

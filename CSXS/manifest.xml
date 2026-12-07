@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.nappy.silencio" ExtensionBundleVersion="1.0.0" ExtensionBundleName="NappySilencio">
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.nappy.silencio" ExtensionBundleVersion="1.0.1" ExtensionBundleName="NappySilencio">
   <ExtensionList>
-    <Extension Id="com.nappy.silencio.panel" Version="1.0.0" />
+    <Extension Id="com.nappy.silencio.panel" Version="1.0.1" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>

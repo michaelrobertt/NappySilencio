@@ -14,12 +14,132 @@
 
 $._nappy = {
 
-  VERSION: '2.0.0',
+  _jsonStringify: function (v) {
+    if (typeof JSON !== 'undefined' && typeof JSON.stringify === 'function') {
+      return JSON.stringify(v);
+    }
+    var esc = function (s) {
+      var out = '';
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charAt(i);
+        var code = s.charCodeAt(i);
+        if (c === '"') { out += '\\"'; }
+        else if (c === '\\') { out += '\\\\'; }
+        else if (c === '\n') { out += '\\n'; }
+        else if (c === '\r') { out += '\\r'; }
+        else if (c === '\t') { out += '\\t'; }
+        else if (code < 32) { out += '\\u' + ('0000' + code.toString(16)).slice(-4); }
+        else { out += c; }
+      }
+      return out;
+    };
+    var walk = function (o) {
+      if (o === null || typeof o === 'undefined') { return 'null'; }
+      var t = typeof o;
+      if (t === 'number') { return isFinite(o) ? String(o) : 'null'; }
+      if (t === 'boolean') { return o ? 'true' : 'false'; }
+      if (t === 'string') { return '"' + esc(o) + '"'; }
+      if (t === 'function') { return 'null'; }
+      if (o instanceof Array) {
+        var parts = [];
+        for (var i = 0; i < o.length; i++) { parts.push(walk(o[i])); }
+        return '[' + parts.join(',') + ']';
+      }
+      var keys = [];
+      for (var k in o) {
+        if (Object.prototype.hasOwnProperty.call(o, k) && typeof o[k] !== 'function') { keys.push(walk(k) + ':' + walk(o[k])); }
+      }
+      return '{' + keys.join(',') + '}';
+    };
+    return walk(v === undefined ? null : v);
+  },
+
+  _jsonParse: function (text) {
+    if (typeof JSON !== 'undefined' && typeof JSON.parse === 'function') {
+      return JSON.parse(text);
+    }
+    var i = 0;
+    var s = String(text);
+    var ws = function () { while (i < s.length && ' \n\r\t'.indexOf(s.charAt(i)) > -1) { i++; } };
+    var fail = function () { throw new Error('JSON inválido em ' + i); };
+    var readString = function () {
+      var out = '';
+      i++;
+      while (i < s.length) {
+        var c = s.charAt(i);
+        if (c === '"') { i++; return out; }
+        if (c === '\\') {
+          i++;
+          var e = s.charAt(i);
+          if (e === 'n') { out += '\n'; }
+          else if (e === 'r') { out += '\r'; }
+          else if (e === 't') { out += '\t'; }
+          else if (e === 'b') { out += '\b'; }
+          else if (e === 'f') { out += '\f'; }
+          else if (e === 'u') { out += String.fromCharCode(parseInt(s.substr(i + 1, 4), 16)); i += 4; }
+          else { out += e; }
+          i++;
+        } else { out += c; i++; }
+      }
+      fail();
+    };
+    var value = function () {
+      ws();
+      var c = s.charAt(i);
+      if (c === '{') {
+        i++;
+        var obj = {};
+        ws();
+        if (s.charAt(i) === '}') { i++; return obj; }
+        while (true) {
+          ws();
+          var key = s.charAt(i) === '"' ? readString() : (fail(), '');
+          ws();
+          if (s.charAt(i) !== ':') { fail(); }
+          i++;
+          obj[key] = value();
+          ws();
+          var d = s.charAt(i++);
+          if (d === '}') { return obj; }
+          if (d !== ',') { fail(); }
+        }
+      }
+      if (c === '[') {
+        i++;
+        var arr = [];
+        ws();
+        if (s.charAt(i) === ']') { i++; return arr; }
+        while (true) {
+          arr.push(value());
+          ws();
+          var d2 = s.charAt(i++);
+          if (d2 === ']') { return arr; }
+          if (d2 !== ',') { fail(); }
+        }
+      }
+      if (c === '"') { return readString(); }
+      var start = i;
+      while (i < s.length && ',}] \n\r\t'.indexOf(s.charAt(i)) === -1) { i++; }
+      var tok = s.substring(start, i);
+      if (tok === 'true') { return true; }
+      if (tok === 'false') { return false; }
+      if (tok === 'null') { return null; }
+      var n = Number(tok);
+      if (!isNaN(n)) { return n; }
+      fail();
+    };
+    var res = value();
+    ws();
+    if (i !== s.length) { fail(); }
+    return res;
+  },
+
+  VERSION: '2.0.1',
   TICKS_PER_SECOND: 254016000000,
   NO_POINT: -400000,
   MARKER_PREFIX: 'NappySilencio ',
 
-  _ok: function (o) { o.ok = true; return JSON.stringify(o); },
+  _ok: function (o) { o.ok = true; return this._jsonStringify(o); },
 
   _err: function (message, extra) {
     var o = extra || {};
@@ -27,7 +147,7 @@ $._nappy = {
     o.message = String(message);
     // The panel reads `error`; ExtendScript keeps the error object readable.
     o.error = String(message);
-    return JSON.stringify(o);
+    return this._jsonStringify(o);
   },
 
   _seq: function () {
@@ -226,7 +346,7 @@ $._nappy = {
   // Clip map of one audio track, plus the empty gaps between clips.
   trackClips: function (json) {
     try {
-      var p = JSON.parse(json || '{}');
+      var p = this._jsonParse(json || '{}');
       var seq = this._seq();
       if (!seq) { return this._err('Nenhuma sequência ativa.'); }
       var index = Number(p.trackIndex);
@@ -309,7 +429,7 @@ $._nappy = {
     var seq = this._seq();
     if (!seq) { return this._err('Nenhuma sequência ativa.'); }
     var p;
-    try { p = JSON.parse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
+    try { p = this._jsonParse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
     var index = Number(p.trackIndex);
     var track = isFinite(index) ? seq.audioTracks[index] : null;
     var i;
@@ -349,7 +469,7 @@ $._nappy = {
     var seq = this._seq();
     if (!seq) { return this._err('Nenhuma sequência ativa.'); }
     var p;
-    try { p = JSON.parse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
+    try { p = this._jsonParse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
     var cache = this._safeCache;
     if (!cache || !cache.clips || !cache.clips.length) {
       return this._ok({ created: false, reason: 'a cópia de segurança não foi preparada antes do corte' });
@@ -415,9 +535,9 @@ $._nappy = {
   // original re-imports its XML - the import switches the active sequence.
   openSequence: function (json) {
     var p;
-    try { p = JSON.parse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
+    try { p = this._jsonParse(json || '{}'); } catch (e) { return this._err('Parâmetros inválidos: ' + e); }
     if (p.path) {
-      var res = this.importBackup(JSON.stringify({ path: p.path }));
+      var res = this.importBackup(this._jsonStringify({ path: p.path }));
       return res;
     }
     var name = String(p.name || '');
@@ -561,7 +681,7 @@ $._nappy = {
 
   importBackup: function (json) {
     try {
-      var p = JSON.parse(json || '{}');
+      var p = this._jsonParse(json || '{}');
       var xmlPath = String(p.path || '');
       if (!xmlPath) { return this._err('Caminho de backup vazio.'); }
       var f = new File(xmlPath);
@@ -606,7 +726,7 @@ $._nappy = {
 
   markRanges: function (json) {
     try {
-      var p = JSON.parse(json || '{}');
+      var p = this._jsonParse(json || '{}');
       var seq = this._seq();
       if (!seq) { return this._err('Nenhuma sequência ativa.'); }
       this.clearMarks();
@@ -673,7 +793,7 @@ $._nappy = {
     if (!seq) { return this._err('Nenhuma sequência ativa.'); }
 
     var params;
-    try { params = JSON.parse(json || '{}'); } catch (e) {
+    try { params = this._jsonParse(json || '{}'); } catch (e) {
       return this._err('Parâmetros inválidos: ' + e);
     }
     var ranges = params.ranges || [];
